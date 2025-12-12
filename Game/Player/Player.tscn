@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2xwgokjs4pe7"]
+
+[ext_resource type="PackedScene" uid="uid://cp012h2ubf0ku" path="res://Game/Player/Visuals/PlayerVisuals.tscn" id="1_4672b"]
+[ext_resource type="Script" uid="uid://brhc43816re2t" path="res://Game/Player/Player.gd" id="1_fd82q"]
+[ext_resource type="PackedScene" uid="uid://cjax1iyj600tw" path="res://Game/Player/HumanoidModel/PlayerModel.tscn" id="2_fd82q"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deoc1"]
+radius = 0.37
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_fd82q")
+
+[node name="Visuals" parent="." instance=ExtResource("1_4672b")]
+
+[node name="Model" parent="." instance=ExtResource("2_fd82q")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_deoc1")
+
+[node name="Input" type="Node" parent="."]
+
+[node name="CameraMount" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraMount"]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202018, 0, -0.34202018, 0.9396927, 0, 1.7, 1.2)

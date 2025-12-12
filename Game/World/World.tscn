@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://balix6wamn43e"]
+
+[ext_resource type="Texture2D" uid="uid://78pehu0r5g6w" path="res://Assets/Textures/grids/Dark/texture_04.png" id="1_x10xe"]
+[ext_resource type="PackedScene" uid="uid://c2xwgokjs4pe7" path="res://Game/Player/Player.tscn" id="2_t1jqs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lsgo1"]
+sky_top_color = Color(0.49803922, 0.68235296, 0.93333334, 1)
+sky_horizon_color = Color(0.8696736, 0.9080021, 0.96174717, 1)
+ground_horizon_color = Color(0.8696736, 0.9080021, 0.96174717, 1)
+
+[sub_resource type="Sky" id="Sky_16coc"]
+sky_material = SubResource("ProceduralSkyMaterial_lsgo1")
+
+[sub_resource type="Environment" id="Environment_ov2xx"]
+background_mode = 2
+sky = SubResource("Sky_16coc")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5xt6m"]
+albedo_texture = ExtResource("1_x10xe")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_dtptj"]
+size = Vector3(1000, 1, 1000)
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ov2xx")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_5xt6m")
+mesh = SubResource("BoxMesh_dtptj")
+
+[node name="Player" parent="." instance=ExtResource("2_t1jqs")]
