@@ -1,11 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://c2xwgokjs4pe7"]
+[gd_scene load_steps=7 format=3 uid="uid://c2xwgokjs4pe7"]
 
 [ext_resource type="PackedScene" uid="uid://cp012h2ubf0ku" path="res://Game/Player/Visuals/PlayerVisuals.tscn" id="1_4672b"]
 [ext_resource type="Script" uid="uid://brhc43816re2t" path="res://Game/Player/Player.gd" id="1_fd82q"]
 [ext_resource type="PackedScene" uid="uid://cjax1iyj600tw" path="res://Game/Player/HumanoidModel/PlayerModel.tscn" id="2_fd82q"]
+[ext_resource type="Script" uid="uid://bf8t2caipgt3u" path="res://Game/Player/Input/Input.gd" id="4_2nirr"]
+[ext_resource type="Script" uid="uid://di8rugidveghf" path="res://Game/Player/CameraMount.gd" id="5_kt3un"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deoc1"]
-radius = 0.37
+radius = 0.43
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_fd82q")
@@ -14,13 +16,15 @@ script = ExtResource("1_fd82q")
 
 [node name="Model" parent="." instance=ExtResource("2_fd82q")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="Collider" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_deoc1")
 
 [node name="Input" type="Node" parent="."]
+script = ExtResource("4_2nirr")
 
 [node name="CameraMount" type="Node3D" parent="."]
+script = ExtResource("5_kt3un")
 
-[node name="Camera3D" type="Camera3D" parent="CameraMount"]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202018, 0, -0.34202018, 0.9396927, 0, 1.7, 1.2)
+[node name="PlayerCamera" type="Camera3D" parent="CameraMount"]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881904, 0, -0.25881904, 0.9659259, 0, 2.1, 1.5)

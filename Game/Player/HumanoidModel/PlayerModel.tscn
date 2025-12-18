@@ -1,6 +1,43 @@
-[gd_scene load_steps=11 format=3 uid="uid://cjax1iyj600tw"]
+[gd_scene load_steps=53 format=3 uid="uid://cjax1iyj600tw"]
 
 [ext_resource type="Script" uid="uid://chkon3xnm7hfi" path="res://Game/Player/HumanoidModel/PlayerModel.gd" id="1_rqstd"]
+[ext_resource type="Script" uid="uid://c7os8h7o2lwwf" path="res://Game/Player/HumanoidModel/GeneralSkeleton.gd" id="2_0taqc"]
+[ext_resource type="Script" uid="uid://bm5blwavc5afr" path="res://Game/Player/Moves/SpecificMoves/Idle.gd" id="2_22183"]
+[ext_resource type="Script" uid="uid://cejhh45k51kaf" path="res://Game/Player/HumanoidModel/HumanoidStates.gd" id="2_gnb5c"]
+[ext_resource type="Animation" uid="uid://bll6etjl7wd6m" path="res://Assets/Ready Animations/midair.res" id="2_rw5ya"]
+[ext_resource type="Animation" uid="uid://bf1d4282m1ryw" path="res://Assets/Ready Animations/jump_run.res" id="3_8lc8h"]
+[ext_resource type="Script" uid="uid://qs2hlilbhqn8" path="res://Game/Player/Moves/SpecificMoves/Run.gd" id="3_77j1y"]
+[ext_resource type="Animation" uid="uid://q6o7ddogrjmv" path="res://Assets/Ready Animations/jump_sprint.res" id="4_ray75"]
+[ext_resource type="Animation" uid="uid://dcklgh1qspg7t" path="res://Assets/Ready Animations/landing_run.res" id="5_bl5oe"]
+[ext_resource type="Script" uid="uid://co6lhls6n1172" path="res://Game/Player/Moves/SpecificMoves/Sprint.gd" id="5_s1u1q"]
+[ext_resource type="Animation" uid="uid://cjry5u8re5msd" path="res://Assets/Ready Animations/landing_sprint.res" id="6_w05i5"]
+[ext_resource type="Script" uid="uid://bi4a2j61kkrug" path="res://Game/Player/Moves/SpecificMoves/Midair.gd" id="7_mrdhj"]
+[ext_resource type="Script" uid="uid://ck28r6ook74b0" path="res://Game/Player/Moves/MovesData.gd" id="8_bl5oe"]
+[ext_resource type="Script" uid="uid://dlp7kniy8q8wj" path="res://Game/Player/HumanoidModel/SplitBodyAnimator.gd" id="8_nyieh"]
+[ext_resource type="Script" uid="uid://cnh41yw4xhqhj" path="res://Game/Player/Moves/SpecificMoves/JumpRun.gd" id="8_o8pe0"]
+[ext_resource type="Script" uid="uid://cybxfptknppjn" path="res://Game/Player/HumanoidModel/Legs.gd" id="8_ujn25"]
+[ext_resource type="Animation" uid="uid://c02f6fg1ndydj" path="res://Assets/Ready Animations/mixamo_torso_animations/Breathing_idle_torso.res" id="9_ujn25"]
+[ext_resource type="Script" uid="uid://drddfbgddcimw" path="res://Game/Player/Moves/MovesDatabase.gd" id="9_w05i5"]
+[ext_resource type="Script" uid="uid://cs3037grnlpra" path="res://Game/Player/Moves/SpecificMoves/JumpSprint.gd" id="9_yswxs"]
+[ext_resource type="Animation" uid="uid://bmkb11s8jfwoi" path="res://Assets/Ready Animations/mixamo_torso_animations/Jumping_torso.res" id="10_e688q"]
+[ext_resource type="Script" uid="uid://uhcdt6f0abgo" path="res://Game/Player/Moves/SpecificMoves/LandingRun.gd" id="10_srugs"]
+[ext_resource type="Animation" uid="uid://csvu0jyymiedr" path="res://Assets/Ready Animations/mixamo_torso_animations/Punching_torso.res" id="11_adto6"]
+[ext_resource type="Script" uid="uid://benonkosowa44" path="res://Game/Player/Moves/SpecificMoves/LandingSprint.gd" id="11_rw5ya"]
+[ext_resource type="Animation" uid="uid://bgpjgmiiaudi0" path="res://Assets/Ready Animations/mixamo_torso_animations/Running_1_torso.res" id="12_nnqdm"]
+[ext_resource type="Animation" uid="uid://dualtskufvvxa" path="res://Assets/Ready Animations/mixamo_torso_animations/Running_2_torso.res" id="13_sb7jr"]
+[ext_resource type="Animation" uid="uid://d35w6b6h3p3mj" path="res://Assets/Ready Animations/mixamo_torso_animations/Running_3_torso.res" id="14_c5m75"]
+[ext_resource type="Animation" uid="uid://bb36g8fqm5wxp" path="res://Assets/Ready Animations/mixamo_torso_animations/TPose_torso.res" id="15_6b7dm"]
+[ext_resource type="Script" uid="uid://b10pinev7vtxe" path="res://Game/Player/AreaAwareness/AreaAwareness.gd" id="16_ray75"]
+[ext_resource type="Animation" uid="uid://bwwsnvpo8pxte" path="res://Assets/Ready Animations/mixamo_torso_animations/Walking_torso.res" id="16_uxt0c"]
+[ext_resource type="Animation" uid="uid://ce0gl8ktgxt2w" path="res://Assets/Ready Animations/mixamo_legs_animations/Breathing_idle_legs.res" id="17_8p2ro"]
+[ext_resource type="Script" uid="uid://dyt3ah7rgq0hp" path="res://Game/Player/AreaAwareness/Downcast.gd" id="17_bl5oe"]
+[ext_resource type="Animation" uid="uid://dhldenarqxif0" path="res://Assets/Ready Animations/mixamo_legs_animations/Jumping_legs.res" id="18_x7x0f"]
+[ext_resource type="Animation" uid="uid://cu4q1ew3rn2te" path="res://Assets/Ready Animations/mixamo_legs_animations/Punching_legs.res" id="19_w23vs"]
+[ext_resource type="Animation" uid="uid://cxsdgonkkovri" path="res://Assets/Ready Animations/mixamo_legs_animations/Running_1_legs.res" id="20_xuhh2"]
+[ext_resource type="Animation" uid="uid://6mj2vgjfx1qc" path="res://Assets/Ready Animations/mixamo_legs_animations/Running_2_legs.res" id="21_lva1u"]
+[ext_resource type="Animation" uid="uid://dx2rlrfor1uog" path="res://Assets/Ready Animations/mixamo_legs_animations/Running_3_legs.res" id="22_mvujq"]
+[ext_resource type="Animation" uid="uid://ov5q530qhlrm" path="res://Assets/Ready Animations/mixamo_legs_animations/TPose_legs.res" id="23_vbehq"]
+[ext_resource type="Animation" uid="uid://c1w0kabgmuube" path="res://Assets/Ready Animations/mixamo_legs_animations/Walking_legs.res" id="24_olfvd"]
 
 [sub_resource type="Animation" id="Animation_fdmfc"]
 resource_name = "Breathing_idle"
@@ -3119,16 +3156,249 @@ tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = PackedFloat32Array(0, 1, 2.6177142e-08, 0.999059, 0.043373525, -3.6713853e-08, 0.033333335, 1, 2.5518599e-08, 0.99905884, 0.043373555, -3.6713853e-08, 0.06666667, 1, 3.572604e-08, 0.9991691, 0.040756553, -2.716496e-08, 0.1, 1, 1.4487979e-08, 0.9992336, 0.039145947, -1.7122156e-08, 0.13333334, 1, 5.0872565e-08, 0.99921376, 0.039648473, -1.399407e-08, 0.16666667, 1, 1.8768517e-08, 0.99903643, 0.043887734, -1.8768517e-08, 0.2, 1, 4.5604207e-08, 0.998631, 0.0523071, -4.494566e-08, 0.23333333, 1, 4.7085933e-08, 0.99781483, 0.066070616, -2.4695419e-08, 0.26666668, 1, 7.7049705e-08, 0.99555254, 0.09420851, -4.4122483e-08, 0.3, 1, -0.00029183697, 0.98743707, 0.1579991, -0.002073693, 0.36666667, 1, -0.00040505687, 0.8899972, 0.4559396, 0.0048871543, 0.4, 1, 0.0014056973, 0.9670447, 0.2527378, -0.030761838, 0.43333334, 1, -0.00061827805, 0.992768, 0.11989933, -0.00593866, 0.46666667, 1, 3.1280862e-08, 0.993734, 0.11177173, 2.0744151e-08, 0.5, 1, 0, 0.99628675, 0.08609775, 3.1610135e-08, 0.53333336, 1, 8.264733e-08, 0.996998, 0.07742685, 4.2805404e-09, 0.56666666, 1, 1.2512345e-08, 0.99777436, 0.06668088, -1.909779e-08, 0.6, 1, 6.783008e-08, 0.99817824, 0.060335726, -7.1122805e-08, 0.6333333, 1, 4.9061565e-08, 0.99839556, 0.056627125, -6.354954e-08, 0.6666667, 1, 5.136647e-08, 0.9983952, 0.056632787, -3.951267e-08, 0.7, 1, 4.346394e-08, 0.99808955, 0.061784476, -1.317089e-08, 0.73333335, 1, 5.9269006e-08, 0.9985033, 0.05469179, -4.543957e-08, 0.76666665, 1, 4.9061565e-08, 0.99732274, 0.073125064, -4.9061565e-08, 0.8, 1, 8.001316e-08, 0.99476224, 0.10221642, -5.2354288e-08, 0.8333333, 1, 8.231806e-08, 0.99500144, 0.0998604, -6.783008e-08, 0.8666667, 1, 4.840302e-08, 0.9978187, 0.066013455, -2.9963775e-08, 0.9, 1, 2.7329596e-08, 0.9985665, 0.053527623, -2.0085606e-08, 0.93333334, 1, 3.770167e-08, 0.99847746, 0.05516222, -4.362857e-08, 0.96666664, 1, 5.400065e-08, 0.99862206, 0.052478194, -2.7000326e-08, 1, 1, 3.4738225e-08, 0.99878836, 0.049211055, -2.55186e-08, 1.0333333, 1, 3.4573585e-08, 0.9989305, 0.04623884, -3.7207766e-08, 1.0666667, 1, 3.6878493e-08, 0.99905884, 0.043373555, -3.6219948e-08)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_idsqk"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_opxwj"]
 _data = {
-&"Breathing_idle": SubResource("Animation_fdmfc"),
+&"Idle": SubResource("Animation_fdmfc"),
+&"Jump_Run": ExtResource("3_8lc8h"),
+&"Jump_Sprint": ExtResource("4_ray75"),
 &"Jumping": SubResource("Animation_abo5l"),
+&"Landing_Run": ExtResource("5_bl5oe"),
+&"Landing_Sprint": ExtResource("6_w05i5"),
+&"Midair": ExtResource("2_rw5ya"),
 &"Punching": SubResource("Animation_aoewb"),
 &"Running_1": SubResource("Animation_p0bnj"),
 &"Running_2": SubResource("Animation_8c0hr"),
 &"Running_3": SubResource("Animation_or6wm"),
 &"TPose": SubResource("Animation_bvd4a"),
 &"Walking": SubResource("Animation_oopah")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bj007"]
+_data = {
+&"Breathing_idle_torso": ExtResource("9_ujn25"),
+&"Jumping_torso": ExtResource("10_e688q"),
+&"Punching_torso": ExtResource("11_adto6"),
+&"Running_1_torso": ExtResource("12_nnqdm"),
+&"Running_2_torso": ExtResource("13_sb7jr"),
+&"Running_3_torso": ExtResource("14_c5m75"),
+&"TPose_torso": ExtResource("15_6b7dm"),
+&"Walking_torso": ExtResource("16_uxt0c")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_np36j"]
+_data = {
+&"Breathing_idle_legs": ExtResource("17_8p2ro"),
+&"Jumping_legs": ExtResource("18_x7x0f"),
+&"Punching_legs": ExtResource("19_w23vs"),
+&"Running_1_legs": ExtResource("20_xuhh2"),
+&"Running_2_legs": ExtResource("21_lva1u"),
+&"Running_3_legs": ExtResource("22_mvujq"),
+&"TPose_legs": ExtResource("23_vbehq"),
+&"Walking_legs": ExtResource("24_olfvd")
+}
+
+[sub_resource type="Animation" id="Animation_0taqc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MovesDatabase:is_parryable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MovesDatabase:is_vulnerable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MovesDatabase:is_interruptable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MovesDatabase:is_grabable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MovesDatabase:transitions_to_queued")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MovesDatabase:accepts_queueing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MovesDatabase:tracks_input_vector")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MovesDatabase:root_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w05i5"]
+resource_name = "template_params"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MovesDatabase:root_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MovesDatabase:transitions_to_queued")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MovesDatabase:accepts_queueing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MovesDatabase:is_parryable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MovesDatabase:is_vulnerable")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MovesDatabase:is_interruptable")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MovesDatabase:is_grabable")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MovesDatabase:tracks_input_vector")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c6cmr"]
+_data = {
+&"RESET": SubResource("Animation_0taqc"),
+&"template_params": SubResource("Animation_w05i5")
 }
 
 [node name="Model" type="Node3D"]
@@ -3593,8 +3863,92 @@ bones/64/enabled = true
 bones/64/position = Vector3(0.0014179801, 0.09997466, 0.0017500885)
 bones/64/rotation = Quaternion(0.007011842, 0.99989665, 0.0088140555, -0.008937573)
 bones/64/scale = Vector3(0.99999976, 1, 1.0000001)
+script = ExtResource("2_0taqc")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="Root" type="BoneAttachment3D" parent="."]
+transform = Transform3D(-0.99980813, -0.019503536, 0.0018262654, -0.019448224, 0.9994584, 0.026545893, -0.002343015, 0.026505282, -0.99964595, -0.0008646984, 0.9797959, -0.0027933542)
+bone_name = "Hips"
+bone_idx = 0
+use_external_skeleton = true
+external_skeleton = NodePath("../GeneralSkeleton")
+
+[node name="DEVAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-&"": SubResource("AnimationLibrary_idsqk")
+&"": SubResource("AnimationLibrary_opxwj")
 }
+
+[node name="Legs" type="Node" parent="."]
+script = ExtResource("8_ujn25")
+
+[node name="SplitBodyAnimator" type="Node" parent="."]
+script = ExtResource("8_nyieh")
+
+[node name="TorsoAnimations" type="AnimationPlayer" parent="SplitBodyAnimator"]
+libraries = {
+&"Torso_animations": SubResource("AnimationLibrary_bj007")
+}
+
+[node name="LegsAnimations" type="AnimationPlayer" parent="SplitBodyAnimator"]
+libraries = {
+&"Legs_animations": SubResource("AnimationLibrary_np36j")
+}
+
+[node name="AreaAwareness" type="Node" parent="."]
+script = ExtResource("16_ray75")
+
+[node name="Downcast" type="RayCast3D" parent="AreaAwareness" node_paths=PackedStringArray("root_attachment")]
+target_position = Vector3(0, -100, 0)
+script = ExtResource("17_bl5oe")
+root_attachment = NodePath("../../Root")
+
+[node name="States" type="Node" parent="."]
+script = ExtResource("2_gnb5c")
+
+[node name="MovesData" type="Node" parent="States"]
+script = ExtResource("8_bl5oe")
+
+[node name="MovesDatabase" type="AnimationPlayer" parent="States/MovesData"]
+libraries = {
+&"": SubResource("AnimationLibrary_c6cmr")
+}
+script = ExtResource("9_w05i5")
+
+[node name="Idle" type="Node" parent="States"]
+script = ExtResource("2_22183")
+move_name = "idle"
+animation_name = "Idle"
+
+[node name="Run" type="Node" parent="States"]
+script = ExtResource("3_77j1y")
+move_name = "run"
+animation_name = "Running_2"
+
+[node name="Sprint" type="Node" parent="States"]
+script = ExtResource("5_s1u1q")
+move_name = "sprint"
+animation_name = "Running_1"
+
+[node name="Midair" type="Node" parent="States"]
+script = ExtResource("7_mrdhj")
+move_name = "midair"
+animation_name = "Midair"
+
+[node name="JumpRun" type="Node" parent="States"]
+script = ExtResource("8_o8pe0")
+move_name = "jump_run"
+animation_name = "Jump_Run"
+
+[node name="JumpSprint" type="Node" parent="States"]
+script = ExtResource("9_yswxs")
+move_name = "jump_sprint"
+animation_name = "Jump_Sprint"
+
+[node name="LandingRun" type="Node" parent="States"]
+script = ExtResource("10_srugs")
+move_name = "landing_run"
+animation_name = "Landing_Run"
+
+[node name="LandingSprint" type="Node" parent="States"]
+script = ExtResource("11_rw5ya")
+move_name = "landing_sprint"
+animation_name = "Landing_Sprint"

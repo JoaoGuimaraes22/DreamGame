@@ -1,3 +1,5 @@
+# PlayerVisuals.gd
+
 extends Node3D
 class_name PlayerVisuals
 
@@ -5,7 +7,7 @@ class_name PlayerVisuals
 @onready var alpha_joints: MeshInstance3D = $Alpha_Joints
 @onready var alpha_surface: MeshInstance3D = $Alpha_Surface
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func accept_model(_model: PlayerModel):
