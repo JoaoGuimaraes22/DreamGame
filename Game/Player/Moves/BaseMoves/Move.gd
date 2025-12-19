@@ -11,13 +11,15 @@ var area_awareness: AreaAwareness
 @export var move_name : String  # "idle", "run", "sprint"
 @export var animation_name : String = ""
 
-@export var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func check_relevance(input: InputPackage) -> String:
 	return "implement it"
 
 func update(input: InputPackage, delta: float) -> void:
 	pass
+	
+
 	
 func on_enter_state() -> void:
 	if animation_name != "" and animator:
@@ -27,3 +29,8 @@ func on_exit_state() -> void:
 	pass
 
 	
+func _on_enter_state(input : InputPackage):
+	on_enter_state()
+
+func _on_exit_state():
+	on_exit_state()

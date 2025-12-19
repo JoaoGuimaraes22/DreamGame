@@ -1,4 +1,5 @@
 # MovesDatabase.gd
+# Data storage layer
 extends AnimationPlayer
 
 @export var root_position : Vector3

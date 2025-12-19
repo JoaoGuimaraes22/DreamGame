@@ -4,7 +4,7 @@ class_name PlayerModel
 
 @onready var player : CharacterBody3D = $".."
 @onready var skeleton: Skeleton3D = %GeneralSkeleton
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_player: AnimationPlayer = $DEVAnimationPlayer
 @onready var moves_container : HumanoidStates = $States
 @onready var area_awareness: AreaAwareness = $AreaAwareness
 @onready var current_move : Move

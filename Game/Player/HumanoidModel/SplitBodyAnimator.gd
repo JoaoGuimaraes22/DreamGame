@@ -1,9 +1,9 @@
-# SplitBodyAnimato.gd
+# SplitBodyAnimator.gd
 extends Node
 class_name SplitBodyAnimator
 
-@onready var torso_animator = $Torso
-@onready var legs_animator = $Legs
+@onready var torso_animator = $TorsoAnimations
+@onready var legs_animator = $LegsAnimations
 
 @export var model : PlayerModel
 @export var skeleton : Skeleton3D #MixamoSkeleton

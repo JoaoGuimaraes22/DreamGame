@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://cjax1iyj600tw"]
+[gd_scene load_steps=54 format=3 uid="uid://cjax1iyj600tw"]
 
 [ext_resource type="Script" uid="uid://chkon3xnm7hfi" path="res://Game/Player/HumanoidModel/PlayerModel.gd" id="1_rqstd"]
 [ext_resource type="Script" uid="uid://c7os8h7o2lwwf" path="res://Game/Player/HumanoidModel/GeneralSkeleton.gd" id="2_0taqc"]
@@ -3197,6 +3197,9 @@ _data = {
 &"Walking_legs": ExtResource("24_olfvd")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujn25"]
+albedo_color = Color(0.9607843, 0.16862746, 0.12941177, 1)
+
 [sub_resource type="Animation" id="Animation_0taqc"]
 length = 0.001
 tracks/0/type = "value"
@@ -3900,6 +3903,11 @@ script = ExtResource("16_ray75")
 target_position = Vector3(0, -100, 0)
 script = ExtResource("17_bl5oe")
 root_attachment = NodePath("../../Root")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="AreaAwareness/Downcast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6669748, 0)
+radius = 0.065
+material = SubResource("StandardMaterial3D_ujn25")
 
 [node name="States" type="Node" parent="."]
 script = ExtResource("2_gnb5c")
